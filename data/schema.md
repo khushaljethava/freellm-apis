@@ -59,3 +59,10 @@ One file per post: `data/blog/<locale>/<slug>.json`. English lives in `data/blog
 a translation uses the same file name in its locale folder (`data/blog/de/<slug>.json`). The file name
 must equal the post's `slug`. To add a post, add one file; nothing else needs editing. The site sorts
 posts by `date`, newest first. Check translations with `python3 scripts/check_blog_translations.py`.
+
+Optional flags, read from the English file and applied to every locale:
+
+- `"noindex": true`: the post stays live for readers but gets a `noindex` robots tag and is left out of the sitemap.
+- `"draft": true`: the post is not built at all (no page, no blog listing, no sitemap entry) until the flag is removed.
+
+A translation's own `lastUpdated` (or `date`) is its sitemap `lastmod`.

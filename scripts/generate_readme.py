@@ -8,6 +8,24 @@ PROVIDERS_FILE = ROOT / "data" / "providers.json"
 MODELS_FILE = ROOT / "data" / "models.json"
 IMAGE_FILE = ROOT / "data" / "image_apis.json"
 README_FILE = ROOT / "README.md"
+BLOG_DIR = ROOT / "data" / "blog"
+# Guides linked from every README. Title + one-line summary only: the full article
+# lives on freellm.site (the canonical copy), never duplicated here.
+GUIDES = [
+    "best-free-llm-apis-2026",
+    "how-to-get-free-llm-api-key-no-credit-card",
+    "free-llm-api-rate-limits-compared",
+    "openai-compatible-api-guide",
+    "use-free-llm-api-cursor-claude-code",
+    "free-llm-api-for-rag-embeddings",
+    "groq-api-python-tutorial",
+    "multi-provider-llm-gateway-comparison",
+]
+GUIDES_HEADING = {
+    "en": "📚 Guides", "es": "📚 Guías", "de": "📚 Anleitungen", "fr": "📚 Guides",
+    "pt": "📚 Guias", "hi": "📚 गाइड", "ru": "📚 Руководства", "ja": "📚 ガイド",
+    "ko": "📚 가이드", "zh": "📚 指南", "ar": "📚 أدلة",
+}
 
 
 def load():
@@ -205,6 +223,18 @@ def image_table(apis):
     return out + f"\n**No longer free:** {gone}.\n" if gone else out
 
 
+def guides_block(loc):
+    """Guide links for a README: the locale's translation when one exists, else English."""
+    rows = []
+    for slug in GUIDES:
+        lang = loc if (BLOG_DIR / loc / f"{slug}.json").exists() else "en"
+        post = json.loads((BLOG_DIR / lang / f"{slug}.json").read_text())
+        assert not post.get("draft") and not post.get("noindex"), f"guide {slug} is not public"
+        prefix = "" if lang == "en" else f"/{lang}"
+        rows.append(f"- [{post['title']}]({SITE}{prefix}/blog/{slug}/{UTM}): {post['description']}")
+    return f"## {GUIDES_HEADING[loc]}\n\n" + "\n".join(rows) + "\n"
+
+
 def stats_block(providers, models):
     total_p = len(providers)
     total_m = sum(1 for m in models if not m["deprecated"])
@@ -221,6 +251,7 @@ def main():
     content = inject(content, "BASE_URLS", base_urls_table(providers))
     content = inject(content, "REGIONAL", regional_block(providers, models, "en"))
     content = inject(content, "IMAGE_APIS", image_table(json.loads(IMAGE_FILE.read_text())))
+    content = inject(content, "GUIDES", guides_block("en"))
     README_FILE.write_text(content)
     for loc in L:
         if loc == "en":
@@ -228,7 +259,8 @@ def main():
         f = ROOT / f"README.{loc}.md"
         c = inject(f.read_text(), "PERMANENT", permanent_table_loc(providers, models, loc))
         c = inject(c, "CREDITS", credits_table_loc(providers, models, loc))
-        f.write_text(inject(c, "REGIONAL", regional_block(providers, models, loc)))
+        c = inject(c, "REGIONAL", regional_block(providers, models, loc))
+        f.write_text(inject(c, "GUIDES", guides_block(loc)))
     total_m = sum(1 for m in models if not m["deprecated"])
     print(f"README.md updated — {len(providers)} providers, {total_m} models.")
 

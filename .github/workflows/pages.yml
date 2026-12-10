@@ -33,6 +33,8 @@ jobs:
           PUBLIC_ADSENSE_SLOT: ${{ vars.PUBLIC_ADSENSE_SLOT }}
           PUBLIC_ADSENSE_SLOT_1: ${{ vars.PUBLIC_ADSENSE_SLOT_1 }}
           PUBLIC_ADSENSE_SLOT_2: ${{ vars.PUBLIC_ADSENSE_SLOT_2 }}
+      - name: Check canonicals, robots and sitemap agree
+        run: python3 scripts/check_seo.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

@@ -8,10 +8,20 @@ const read = (name) =>
 
 const providers = read('providers');
 const models = read('models');
-// One file per post in data/blog/en/ (the English source decides indexability and lastmod).
-const BLOG_EN = new URL('../../../data/blog/en/', import.meta.url);
-const posts = readdirSync(BLOG_EN).filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(readFileSync(new URL(f, BLOG_EN), 'utf8')));
+// One file per post: data/blog/<locale>/<slug>.json. The English source decides
+// indexability and draft status for every locale; each locale keeps its own lastmod.
+const BLOG = new URL('../../../data/blog/', import.meta.url);
+const readPosts = (locale) => readdirSync(new URL(`${locale}/`, BLOG)).filter(f => f.endsWith('.json'))
+  .map(f => JSON.parse(readFileSync(new URL(`${locale}/${f}`, BLOG), 'utf8')));
+
+/** Posts flagged `draft: true` in English are not built in any locale, so they never reach the sitemap. */
+export const DRAFT_POSTS = new Set(readPosts('en').filter(p => p.draft).map(p => p.slug));
+const posts = readPosts('en').filter(p => !DRAFT_POSTS.has(p.slug));
+const LOCALE_POST_UPDATED = Object.fromEntries(
+  readdirSync(BLOG).filter(l => l !== 'en').map(l => [
+    l, Object.fromEntries(readPosts(l).map(p => [p.slug, p.lastUpdated || p.date])),
+  ])
+);
 const imageApis = read('image_apis');
 
 /**
@@ -57,11 +67,13 @@ const POST_UPDATED = Object.fromEntries(posts.map(p => [p.slug, p.lastUpdated ||
 
 /** lastmod for a URL path, derived from the data that actually renders it. */
 export function lastmodFor(pathname) {
+  const locale = pathname.match(/^\/([a-z]{2})(?=\/|$)/)?.[1];
   const path = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
   const provider = path.match(/^\/providers\/([^/]+)\//);
   if (provider) return PROVIDER_VERIFIED[provider[1]] ?? DATA_LAST_VERIFIED;
   const post = path.match(/^\/blog\/([^/]+)\//);
-  if (post) return POST_UPDATED[post[1]] ?? SITE_LAST_MODIFIED;
+  // A translation's own date first: it can be revised after (or lag behind) the English source.
+  if (post) return LOCALE_POST_UPDATED[locale]?.[post[1]] ?? POST_UPDATED[post[1]] ?? SITE_LAST_MODIFIED;
   if (path === '/free-image-generation-apis/') return IMAGE_LAST_VERIFIED;
   if (path.startsWith('/compare/') || path === '/models/' || path === '/' || path === '/state-of-free-llm-apis/') return DATA_LAST_VERIFIED;
   return SITE_LAST_MODIFIED;

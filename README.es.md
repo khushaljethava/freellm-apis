@@ -277,6 +277,20 @@ curl https://api.groq.com/openai/v1/chat/completions \
 
 ---
 
+<!-- BEGIN_GUIDES -->
+## 📚 Guías
+
+- [Las mejores API LLM gratis en 2026, sin tarjeta de crédito](https://www.freellm.site/es/blog/best-free-llm-apis-2026/?utm_source=github&utm_medium=readme): Las mejores API LLM gratis en 2026, verificadas con la documentación oficial: Gemini, Groq, OpenRouter y 6 más. Límites reales, sin tarjeta.
+- [Cómo conseguir una API LLM gratis sin tarjeta (2026)](https://www.freellm.site/es/blog/how-to-get-free-llm-api-key-no-credit-card/?utm_source=github&utm_medium=readme): Consigue una clave de API LLM gratis sin tarjeta en menos de 2 minutos. Guía paso a paso para Groq, Gemini, Mistral, Cohere, Cloudflare y OpenRouter.
+- [Límites de las API LLM gratis comparados (2026)](https://www.freellm.site/es/blog/free-llm-api-rate-limits-compared/?utm_source=github&utm_medium=readme): Compara los límites verificados de las API LLM gratis en 2026: Groq, LLM7, Cohere, OpenRouter, SambaNova y Gemini, con RPM, RPD y TPM. Sin tarjeta.
+- [Qué es una API compatible con OpenAI y cómo usarla](https://www.freellm.site/es/blog/openai-compatible-api-guide/?utm_source=github&utm_medium=readme): Qué es una API compatible con OpenAI y cómo usarla: base URL, clave y modelo, con ejemplos en Python, JavaScript y curl y errores comunes.
+- [Usa una API LLM gratis en Cursor, Claude Code y otras herramientas](https://www.freellm.site/es/blog/use-free-llm-api-cursor-claude-code/?utm_source=github&utm_medium=readme): Conecta Cursor, Claude Code, VS Code y otras herramientas de IA a una API LLM gratis. Configuración por herramienta, incluido el proxy de Claude Code.
+- [La mejor API LLM gratis para RAG en 2026 (sin tarjeta)](https://www.freellm.site/es/blog/free-llm-api-for-rag-embeddings/?utm_source=github&utm_medium=readme): Crea generación aumentada por recuperación con una API LLM gratis: proveedores para RAG, embeddings gratuitos, límites de uso y un ejemplo en Python.
+- [Groq API Tutorial: Build AI Apps with Python (Free Tier)](https://www.freellm.site/blog/groq-api-python-tutorial/?utm_source=github&utm_medium=readme): Learn the Groq API in Python: free key, chat completions, streaming, JSON output, tool calling, async requests and rate-limit handling, with runnable code.
+- [LiteLLM vs CCProxy: Multi-Provider LLM Gateway Comparison](https://www.freellm.site/blog/multi-provider-llm-gateway-comparison/?utm_source=github&utm_medium=readme): LiteLLM, CCProxy, Claude Code Router, Portkey and OpenRouter compared: what each multi-provider LLM gateway does, licenses, setup commands and which to pick.
+
+<!-- END_GUIDES -->
+
 ## 🤝 Contribuir
 
 1. **Fork** este repositorio

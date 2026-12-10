@@ -12,11 +12,13 @@ export interface Post {
   content: string;
   image?: string;
   noindex?: boolean;
+  draft?: boolean;
   faq?: { q: string; a: string }[];
 }
 
 // Single source of truth shared with the sitemap filter (English post's flag, all locales).
 export { isPostIndexable } from '../lib/seo.mjs';
+import { DRAFT_POSTS } from '../lib/seo.mjs';
 
 // One file per post: data/blog/<locale>/<slug>.json. English is the source; a translation
 // uses the same slug. Vite resolves this glob at build time; a locale with no folder simply
@@ -26,7 +28,8 @@ const files = import.meta.glob<{ default: Post }>('../../../data/blog/*/*.json',
 const byLocale: Partial<Record<Locale, Post[]>> = {};
 for (const [path, mod] of Object.entries(files)) {
   const code = path.match(/blog\/([a-z]{2})\/[^/]+\.json$/)?.[1] as Locale | undefined;
-  if (code) (byLocale[code] ??= []).push(mod.default);
+  // Drafts (flagged in English) get no page, no listing and no sitemap entry in any locale.
+  if (code && !DRAFT_POSTS.has(mod.default.slug)) (byLocale[code] ??= []).push(mod.default);
 }
 // Newest first; slug breaks ties so the order never depends on the filesystem.
 for (const list of Object.values(byLocale)) {
