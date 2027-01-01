@@ -1506,5 +1506,18 @@
     "credit_expiry": null,
     "notes": "Currently free: 30 requests per minute per key. API keys from the Console at chat.merkium.nl. OpenAI-compatible. Models include ganymede-1.1 (1M context, reasoning, tools, image input), pluto-1.2-pro, pluto-1.2-flash, ceres-1.0-pro and ceres-1.0. Contact: mail@merkium.nl",
     "last_verified": "2026-11-09"
+  },
+  {
+    "id": "builditomi",
+    "name": "BuildItOmi",
+    "region": "global",
+    "base_url": "https://api.builditomi.com/v1",
+    "signup_url": "https://arka.builditomi.com/keys",
+    "credit_card_required": "no",
+    "free_type": "credits",
+    "credit_amount_usd": null,
+    "credit_expiry": "never",
+    "notes": "10M free tokens once per account; Arka 1.3 Max (arka-1.3-max), 262,144 context, text, image and audio input",
+    "last_verified": "2027-01-01"
   }
 ]
